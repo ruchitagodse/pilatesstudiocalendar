@@ -42,3 +42,6 @@ ui-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Commit the safe configuration template.
+!.env.example
