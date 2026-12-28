@@ -39,6 +39,16 @@ part of this environment-file setup.
 
 ## Hosting
 
+### Hobby deployment schedules — 28 December 2026
+
+The owner approved deploying `studioflow-615s` on Hobby with frequent scheduled
+jobs disabled. `vercel.json` retains only the daily WhatsApp expiry job at
+03:30 UTC. Automatic schedules for WhatsApp automations, festivals, waitlist
+recovery, fixed generation, and fixed recovery are disabled. Their protected
+endpoints remain available, but no external scheduler is configured by this
+change. Restore their schedules only with a compatible hosting plan or a
+separately configured scheduler.
+
 ### Current development Preview — 4 November 2026
 
 The capacity corrections are deployed to
