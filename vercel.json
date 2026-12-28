@@ -1,0 +1,28 @@
+{
+  "crons": [
+    {
+      "path": "/api/internal/whatsapp-expiry",
+      "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/internal/whatsapp-automations",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/internal/festivals",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/internal/waitlist-recovery",
+      "schedule": "* * * * *"
+    },
+    {
+      "path": "/api/internal/fixed-generation",
+      "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/internal/fixed-recovery",
+      "schedule": "*/15 * * * *"
+    }
+  ]
+}

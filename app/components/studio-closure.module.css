@@ -1,0 +1,36 @@
+.page {
+  composes: page from "./fixed-setup.module.css";
+}
+.page.page { width:100%; max-width:1040px; padding:28px 24px 32px; }
+.header { margin-bottom:24px; }
+.page .header h1 { margin:10px 0; font-size:clamp(1.65rem,4vw,2.2rem); line-height:1.15; letter-spacing:-.035em; }
+.page p { color:var(--color-text-muted); font-size:.9rem; line-height:1.6; }
+.back { display:inline-flex; align-items:center; min-height:44px; font-size:.85rem; font-weight:650; text-decoration:none; }
+.panel {
+  composes: panel from "./fixed-setup.module.css";
+}
+.page .panel { padding:20px; margin:0 0 16px; border-radius:16px; }
+.page .panel .panel { margin-top:16px; background:var(--color-surface-secondary); }
+.page h2 { margin:0 0 10px; font-size:1.15rem; line-height:1.35; letter-spacing:-.02em; }
+.page h3 { line-height:1.4; }
+.form {
+  composes: form from "./fixed-setup.module.css";
+}
+.page .form { grid-template-columns:1fr; margin-bottom:0; }
+.page .form label { font-size:.9rem; }
+.page .form input,.page .form select { font-size:1rem; }
+.page button { font:inherit; font-size:.9rem; font-weight:650; line-height:1.4; }
+.page .form>button { justify-self:start; }
+.wide { composes: wide from "./fixed-setup.module.css"; }
+.error { composes: error from "./fixed-setup.module.css"; }
+.page .error { color:var(--color-danger); }
+.empty { padding:14px; border:1px dashed var(--color-border); border-radius:10px; }
+.emailForm { display:grid; justify-items:start; gap:10px; }
+.page .emailForm button { border:1px solid var(--color-border); background:var(--color-surface-secondary); color:var(--color-text); }
+.page [role=status]:empty { display:none; }
+@media(max-width:767px) {
+  .page.page { padding:16px 16px 24px; }
+  .page .panel { padding:16px; border-radius:14px; }
+  .page .form>button,.emailForm,.emailForm button { width:100%; }
+  .page .header h1 { font-size:1.65rem; }
+}

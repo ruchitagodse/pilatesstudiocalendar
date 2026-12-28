@@ -1,0 +1,7 @@
+import { readFileSync } from "node:fs";
+import { describe,it,expect } from "vitest";
+const read=(name:string)=>JSON.parse(readFileSync(new URL(`../${name}`,import.meta.url),"utf8"));
+describe("Slice 6 required local infrastructure declarations",()=>{
+ it("retains existing recovery timers and declares the approved 15-minute worker cadence",()=>{expect(read("vercel.json").crons).toEqual(expect.arrayContaining([{path:"/api/internal/waitlist-recovery",schedule:"* * * * *"},{path:"/api/internal/festivals",schedule:"* * * * *"},{path:"/api/internal/fixed-generation",schedule:"*/15 * * * *"},{path:"/api/internal/fixed-recovery",schedule:"*/15 * * * *"}]));});
+ it("declares both global and scoped due-work indexes, plus Studio fanout indexes",()=>{const {indexes}=read("firestore.indexes.json");for(const scope of["COLLECTION","COLLECTION_GROUP"])for(const [group,state,due] of[["slotSeries","work.state","work.dueAtMs"],["fixedSchedules","work.state","work.dueAtMs"],["slots","fixedClosure.state","fixedClosure.dueAtMs"],["bookingNotices","email.state","email.dueAtMs"]])expect(indexes).toContainEqual({collectionGroup:group,queryScope:scope,fields:[{fieldPath:state,order:"ASCENDING"},{fieldPath:due,order:"ASCENDING"}]});for(const sweep of["fixedAllocationSweep","fixedSeriesSweep"])expect(indexes).toContainEqual({collectionGroup:"studios",queryScope:"COLLECTION",fields:["status","fixedScheduleGenerationEnabled",`${sweep}.state`,`${sweep}.dueAtMs`].map(fieldPath=>({fieldPath,order:"ASCENDING"}))});});
+});

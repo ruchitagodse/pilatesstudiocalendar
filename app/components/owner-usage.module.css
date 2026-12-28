@@ -1,0 +1,25 @@
+.panel { min-width: 0; border: 1px solid var(--color-border, #dedbd4); border-radius: 16px; padding: 24px; background: var(--color-surface, #fff); color: var(--color-text, #242721); margin-block: 20px; overflow-wrap: anywhere; }
+.panel h2 { font-size: 1.25rem; margin: 4px 0 12px; }
+.panel p { line-height: 1.6; }
+.eyebrow { font-size: .72rem; letter-spacing: .1em; font-weight: 700; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: 20px; }
+.meter { min-width: 0; }
+.meter .row { font-size: .9rem; gap: 8px; }
+.meter p { font-size: .85rem; margin: 8px 0; }
+.track { background: #e4e6e0; height: 10px; border-radius: 8px; overflow: hidden; margin-top: 12px; }
+.track span { display: block; height: 100%; background: #477151; }
+.meter[data-status="Approaching limit"] .track span { background: #9a680b; }
+.meter[data-status="Limit reached"] .track span { background: #ad3838; }
+.notice { border-left: 3px solid #9a680b; padding: 12px; background: #fff6df; color: #503a0d; }
+.panel a { text-decoration: underline; text-underline-offset: 3px; }
+.panel a:focus-visible { outline: 3px solid #9a680b; outline-offset: 4px; }
+.contact { display: inline-flex; align-items: center; min-height: 44px; }
+.page { max-width: 1120px; margin: 0 auto; padding: 24px; min-width: 0; }
+.page > a { display: inline-flex; align-items: center; min-height: 44px; }
+.page > a:focus-visible { outline: 3px solid #9a680b; outline-offset: 4px; }
+.history { list-style: none; margin: 16px 0; padding: 0; }
+.history li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--color-border, #dedbd4); padding: 14px 0; }
+.pagination { display: flex; flex-wrap: wrap; gap: 24px; }
+.pagination a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 640px) { .meters { grid-template-columns: minmax(0, 1fr); gap: 16px; } .panel { padding: 18px; } .page { padding: 16px; } .panel > .row > a { display: inline-flex; align-items: center; min-height: 44px; } }

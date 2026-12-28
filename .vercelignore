@@ -1,0 +1,13 @@
+# Local secrets and deployment metadata must never be uploaded as source.
+.env*
+.vercel/
+.git/
+.worktrees/
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Local UI review screenshots.
+/*.jpg
+/*.png

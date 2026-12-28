@@ -1,0 +1,4 @@
+.page { width: min(100%, 1080px); min-height: 100dvh; margin: auto; padding: clamp(20px, 3vw, 36px) 16px 48px; color: var(--color-text); }
+.back { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 12px; color: var(--color-primary); font-size: .85rem; font-weight: 750; text-decoration: none; }
+.page > header { margin-bottom: 18px; }
+.page h1 { margin: 0; font: 750 1.7rem/1.2 var(--font-geist-sans); letter-spacing: -.025em; }

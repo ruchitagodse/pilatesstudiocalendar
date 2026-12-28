@@ -1,0 +1,6 @@
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface);color:var(--ink)}
+.card h2{margin:0;font-size:1.05rem}.card p,.card label{font-size:.875rem;line-height:1.6}.card p{color:var(--muted)}
+.card fieldset{border:0;margin:0;padding:0;display:grid;gap:12px;min-width:0}.card input[type=tel]{width:100%;min-height:46px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--color-input-background);color:var(--ink)}
+.permission{display:flex;align-items:flex-start;gap:12px;padding:10px 0}.permission input{width:22px;height:22px;flex-shrink:0;margin-top:2px;accent-color:var(--color-primary)}
+.card button{min-height:44px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--surface);color:var(--ink);margin-top:10px}.card button[type=submit]{background:var(--color-button-background);color:var(--color-button-text)}
+.card button:disabled{opacity:.5}.card :focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}

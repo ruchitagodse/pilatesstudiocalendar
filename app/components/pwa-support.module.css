@@ -1,0 +1,14 @@
+.install{position:fixed;z-index:35;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + max(var(--pwa-nav-height,0px),env(safe-area-inset-bottom)));display:flex;flex-wrap:wrap;max-width:min(420px,calc(100vw - 32px));gap:9px;align-items:center;padding:12px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface);box-shadow:0 14px 32px color-mix(in srgb,var(--color-primary) 20%,transparent);color:var(--color-text);font-size:.82rem;line-height:1.35}.install>span{flex:1 1 150px}.install button{min-height:44px;border:0;border-radius:9px;padding:8px 11px;background:var(--color-button-background);color:var(--color-button-text);font:inherit;font-weight:800}.install .dismiss{background:var(--color-surface-secondary);color:var(--color-text)}
+
+.iosInstall{flex-direction:column;align-items:stretch;max-height:calc(100dvh - 100px - max(var(--pwa-nav-height,0px),env(safe-area-inset-bottom)));overflow-y:auto}
+.iosInstall>span{flex:none}
+.installActions{display:flex;flex-wrap:wrap;gap:9px}
+.installActions button{min-height:44px}
+.installActions button:first-child{flex:1}
+.instructions{border-top:1px solid var(--color-border);padding-top:10px}
+.instructions p{margin:0 0 8px}
+.instructions ol{margin:0 0 10px;padding-left:22px}
+.instructions li{margin-bottom:10px}
+.install button:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}
+
+@media(max-width:640px){.install{right:max(16px,env(safe-area-inset-right));left:max(16px,env(safe-area-inset-left));max-width:none}.installActions{width:100%}}

@@ -1,0 +1,12 @@
+import { beforeEach,afterEach,describe,expect,it,vi } from "vitest";
+const smtp=vi.hoisted(()=>({send:vi.fn(),close:vi.fn(),create:vi.fn()}));
+vi.mock("nodemailer",()=>({default:{createTransport:smtp.create}}));
+import { cancellationEmail,sendCancellationEmail } from "../lib/booking-notice-email";
+const input={noticeId:"a".repeat(64),recipient:"customer@example.test",studioName:"Studio",message:"Pilates was cancelled.",reason:"Studio maintenance"};
+beforeEach(()=>{vi.clearAllMocks();vi.stubEnv("SMTP_HOST","smtp.example.test");vi.stubEnv("SMTP_PORT","465");vi.stubEnv("SMTP_USER","studio@example.test");vi.stubEnv("SMTP_PASSWORD","test-only");smtp.create.mockReturnValue({sendMail:smtp.send,close:smtp.close});});afterEach(()=>vi.unstubAllEnvs());
+describe("cancellation SMTP boundary",()=>{
+ it("submits to the affected customer with stable identity, TLS and no URL/file access",async()=>{smtp.send.mockResolvedValue({accepted:[input.recipient]});expect(await sendCancellationEmail(input)).toEqual({status:"submitted",code:"smtp_accepted"});expect(smtp.create).toHaveBeenCalledWith(expect.objectContaining({secure:true,connectionTimeout:10000,socketTimeout:15000}));expect(smtp.send).toHaveBeenCalledWith(expect.objectContaining({to:input.recipient,messageId:`<studio-cancellation-${input.noticeId}@example.test>`,disableFileAccess:true,disableUrlAccess:true}));expect(smtp.close).toHaveBeenCalledOnce();});
+ it("distinguishes explicit SMTP rejection from uncertain network acceptance",async()=>{smtp.send.mockRejectedValueOnce({responseCode:550,message:"private provider details"});expect(await sendCancellationEmail(input)).toEqual({status:"failed",code:"smtp_rejected"});smtp.send.mockRejectedValueOnce({code:"ETIMEDOUT",message:"private provider details"});expect(await sendCancellationEmail(input)).toEqual({status:"uncertain",code:"smtp_acceptance_unconfirmed"});});
+ it("fails known configuration/recipient problems without opening SMTP",async()=>{vi.stubEnv("SMTP_PASSWORD","");expect((await sendCancellationEmail(input)).status).toBe("failed");expect(smtp.create).not.toHaveBeenCalled();});
+ it("escapes studio/customer text and explains that no replacement was booked automatically",()=>{const r=cancellationEmail({...input,studioName:"<Studio>\r\nX",message:"<script>private</script>",reason:'"maintenance" & repairs'});expect(r.html).not.toContain("<script>");expect(r.html).toContain("&lt;script&gt;");expect(r.subject).not.toMatch(/[\r\n]/);expect(r.text).toContain("No replacement session has been booked automatically");});
+});

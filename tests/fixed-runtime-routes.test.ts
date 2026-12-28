@@ -1,0 +1,16 @@
+import { afterEach,describe,it,expect,vi } from "vitest";
+const mocks=vi.hoisted(()=>({generation:vi.fn(),recovery:vi.fn(),after:vi.fn()}));
+vi.mock("../lib/fixed-runtime",()=>({runFixedGeneration:mocks.generation,runFixedRecovery:mocks.recovery}));
+vi.mock("next/server",()=>({after:mocks.after}));
+import { GET as generation,maxDuration as generationDuration } from "../app/api/internal/fixed-generation/route";
+import { GET as recovery,maxDuration as recoveryDuration } from "../app/api/internal/fixed-recovery/route";
+import { kickFixedGeneration } from "../app/fixed-worker-kick";
+const secret="test-fixed-route-secret-".repeat(3);
+afterEach(()=>{vi.resetAllMocks();vi.unstubAllEnvs();});
+describe("Slice 6 trusted dispatch routes",()=>{
+ it.each([generation,recovery])("rejects missing, short and wrong secrets without dispatch",async route=>{vi.stubEnv("CRON_SECRET",secret);for(const header of["",`Bearer ${secret}x`,`Bearer wrong`])expect((await route(new Request("https://test/api?studioId=forged",{headers:{authorization:header}}))).status).toBe(401);vi.stubEnv("CRON_SECRET","short");expect((await route(new Request("https://test/api",{headers:{authorization:"Bearer short"}}))).status).toBe(401);expect(mocks.generation).not.toHaveBeenCalled();expect(mocks.recovery).not.toHaveBeenCalled();});
+ it("ignores browser tenant input and returns only sanitized worker results",async()=>{vi.stubEnv("CRON_SECRET",secret);mocks.generation.mockResolvedValue({materialization:[],allocation:[]});const response=await generation(new Request("https://test/api?studioId=forged",{headers:{authorization:`Bearer ${secret}`}}));expect(response.status).toBe(200);expect(response.headers.get("Cache-Control")).toBe("no-store");expect(mocks.generation).toHaveBeenCalledExactlyOnceWith(`Bearer ${secret}`);expect(generationDuration).toBe(60);expect(recoveryDuration).toBe(120);});
+ it("returns 503 for recorded or thrown failures without leaking credentials",async()=>{vi.stubEnv("CRON_SECRET",secret);const request=()=>new Request("https://test/api",{headers:{authorization:`Bearer ${secret}`}});mocks.recovery.mockResolvedValue({closures:["failed"],notices:[]});expect((await recovery(request())).status).toBe(503);mocks.generation.mockResolvedValue({materialization:[{status:"failed"}],allocation:[]});expect((await generation(request())).status).toBe(503);mocks.generation.mockRejectedValue(new Error(secret));const response=await generation(request());expect(response.status).toBe(503);expect(await response.text()).not.toContain(secret);});
+ it("dispatches a verified Studio after commit; callback failure leaves durable fallback",async()=>{vi.stubEnv("CRON_SECRET",secret);kickFixedGeneration("verified");expect(mocks.generation).not.toHaveBeenCalled();mocks.generation.mockRejectedValue(new Error("offline"));await expect(mocks.after.mock.calls[0][0]()).resolves.toBeUndefined();expect(mocks.generation).toHaveBeenCalledExactlyOnceWith(`Bearer ${secret}`,"verified");});
+ it("does not relabel a committed action as failed if request lifetime is unavailable",()=>{vi.stubEnv("CRON_SECRET",secret);mocks.after.mockImplementation(()=>{throw new Error("no request context");});expect(()=>kickFixedGeneration("verified")).not.toThrow();vi.stubEnv("CRON_SECRET","");kickFixedGeneration("verified");expect(mocks.after).toHaveBeenCalledTimes(1);});
+});

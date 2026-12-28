@@ -1,0 +1,11 @@
+.setup { display: grid; gap: 18px; margin-top: 20px; }
+.intro { margin: 0; color: var(--color-text-muted); font-size: .9rem; line-height: 1.6; }
+.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.step { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 12px; padding: 16px; border: 1px solid var(--color-border); border-radius: 13px; background: var(--color-surface-elevated); }
+.number { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-nav-active-background); color: var(--color-nav-active); font-weight: 800; font-size: .85rem; }
+.step h3 { margin: 3px 0 6px; color: var(--color-text); font-size: .95rem; }
+.step p { margin: 0; color: var(--color-text-muted); font-size: .82rem; line-height: 1.6; }
+.setup button, .shortcuts button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 14px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-nav-active-background); color: var(--color-nav-active); font: inherit; font-size: .85rem; font-weight: 750; cursor: pointer; }
+.step button { margin-top: 12px; }
+.shortcuts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--color-border); }
+.setup button:focus-visible, .shortcuts button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
